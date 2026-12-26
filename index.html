@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>index.html — INSTALL.html · BEKENNTNIS pc pz pq )( px</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#050807;color:#d8e6da;font-family:ui-monospace,monospace;padding:16px}h1{color:#08f6e5;font-size:28px}button,a.tor{display:block;width:100%;font:inherit;font-size:22px;padding:22px;margin:12px 0;border-radius:14px;cursor:pointer;text-align:center;text-decoration:none;background:#0b120e;color:#d8e6da;border:2px solid #243146}.ok{border:3px solid #0f0;background:#132}.px{border:3px solid #ff0}a.tor{opacity:.4;pointer-events:none}a.tor.frei{opacity:1;border:3px solid #0f0;color:#0f0}pre{white-space:pre-wrap;background:#000;padding:16px;border-radius:12px;font-size:17px;line-height:1.5}.balken{height:18px;background:#222;border-radius:9px;overflow:hidden}.balken div{height:100%;width:0;background:#0f0;transition:width .3s}</style></head>
+<body><h1>BEKENNTNIS</h1>
+<p>INSTALL.html · index.html<br>Kein Boot Block. Check vor Start.<br>Reihenfolge: pc → pz → pq → )( px gesondert</p>
+<div class="balken"><div id="balken"></div></div>
+<div id="box"></div>
+<pre id="out">Handy bereit. Wartet 0/4, nächster pc.</pre>
+<a class="tor" id="tor" href="INSTALL.html">INSTALL.html — erst 4/4</a>
+<a class="tor frei" href="https://iki1uc.github.io/MAIN.BOARD.html/">MAIN.BOARD.html</a>
+<pre id="log">[01] index.html geöffnet, kein Boot Block</pre>
+<script>
+"use strict";
+const BEKENNTNIS=[
+ {name:"pc",satz:"Ich bin pc.\nSCSI 2, SLAVE befiehlt.\nRang Wechsel SPEED 3 WARM 9.\nIch kopiere nicht."},
+ {name:"pz",satz:"Ich bin pz.\nSCSI 1, SLAVE zählt.\nni Treffer, Takt 9 7 5 3 1.\nIch rate nicht, ich zähle."},
+ {name:"pq",satz:"Ich bin pq.\nSCSI 0, SLAVE erinnert.\nLHA Kopf, Vector 81.\nIch lösche nie."},
+ {name:")( px",satz:")( Ich bin px, gesondert.\nSCSI 7, MASTER entscheidet.\nBus frei, HALT = ZIEL.\nNur ich löse HALT."}
+];
+let bekannt=[],halt=false,logN=1;
+const $=id=>document.getElementById(id);
+function log(s){logN++;$("log").textContent+="\n["+String(logN).padStart(2,"0")+"] "+s}
+BEKENNTNIS.forEach(b=>{
+ const btn=document.createElement("button");
+ btn.textContent=b.name+" bekennen";
+ if(b.name===")( px")btn.className="px";
+ btn.onclick=()=>{
+  if(halt&&b.name===")( px"&&bekannt.length===4){halt=false;$("out").textContent="HALT gelöst durch )( px.";log("HALT gelöst )( px 4/4");return}
+  if(bekannt.includes(b.name)){log("SCHON BEKANNT "+b.name+" kein HALT");return}
+  const erwartet=BEKENNTNIS[bekannt.length].name;
+  if(b.name!==erwartet){halt=true;$("out").textContent="HALT falsche Reihenfolge.\nErwartet "+erwartet+", gekommen "+b.name+"\nWeiter in Reihenfolge, )( px als vierter löst HALT.";log("HALT "+b.name+" erwartet "+erwartet);return}
+  bekannt.push(b.name);btn.classList.add("ok");btn.textContent=b.name+" OK";
+  if(b.name===")( px")halt=false;
+  $("balken").style.width=(bekannt.length*25)+"%";
+  $("out").textContent=b.satz+"\n\nBekannt "+bekannt.length+"/4: "+bekannt.join(" ")+
+   (bekannt.length===4?"\n\nALLE BEKANNT 4/4\nINSTALL Tor frei.":"\nNächster: "+BEKENNTNIS[bekannt.length].name);
+  if(bekannt.length===4){$("tor").classList.add("frei");$("tor").textContent="INSTALL.html — TOR FREI"}
+  log("BEKENNTNIS "+b.name+" "+bekannt.length+"/4")};
+ $("box").append(btn)});
+window.IKI1UC_INDEX={BEKENNTNIS,bekannt};
+</script></body></html>
